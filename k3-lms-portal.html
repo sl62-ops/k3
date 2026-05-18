@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K3 Academy — Portal Pembelajaran Keselamatan Kerja</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #E85D04;
+    --primary-dark: #C04B00;
+    --primary-light: #FFF0E6;
+    --secondary: #1A1A2E;
+    --accent: #FFB703;
+    --success: #2D9248;
+    --success-light: #E6F4EA;
+    --danger: #C0392B;
+    --danger-light: #FDECEA;
+    --warning: #E07B00;
+    --warning-light: #FFF3E0;
+    --info: #1565C0;
+    --info-light: #E3F2FD;
+    --gray-50: #FAFAFA;
+    --gray-100: #F5F5F5;
+    --gray-200: #EEEEEE;
+    --gray-300: #E0E0E0;
+    --gray-400: #BDBDBD;
+    --gray-500: #9E9E9E;
+    --gray-600: #757575;
+    --gray-700: #616161;
+    --gray-800: #424242;
+    --gray-900: #212121;
+    --bg: #F7F4F0;
+    --card-bg: #FFFFFF;
+    --sidebar-bg: #1A1A2E;
+    --sidebar-text: #C8C8DC;
+    --sidebar-active: #E85D04;
+    --border: #E0DDD8;
+    --font: 'Sora', sans-serif;
+    --mono: 'DM Mono', monospace;
+    --radius: 10px;
+    --radius-lg: 16px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--gray-900);
+    font-size: 14px;
+    line-height: 1.6;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background: var(--sidebar-bg);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 100;
+    transition: transform 0.3s;
+  }
+
+  .sidebar-logo {
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--primary);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    color: white;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  .logo-sub {
+    color: var(--sidebar-text);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  .sidebar-user {
+    margin: 16px 12px;
+    padding: 12px;
+    background: rgba(255,255,255,0.06);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .user-avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600;
+    font-size: 13px;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .user-name { color: white; font-size: 13px; font-weight: 500; }
+  .user-role { color: var(--sidebar-text); font-size: 11px; }
+
+  .sidebar-nav { flex: 1; padding: 8px 12px; overflow-y: auto; }
+
+  .nav-section-title {
+    color: rgba(200,200,220,0.5);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 12px 8px 6px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    color: var(--sidebar-text);
+    cursor: pointer;
+    transition: all 0.18s;
+    margin-bottom: 2px;
+    font-size: 13px;
+    font-weight: 400;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+  }
+
+  .nav-item:hover { background: rgba(255,255,255,0.07); color: white; }
+
+  .nav-item.active {
+    background: rgba(232,93,4,0.18);
+    color: #FF8C42;
+    font-weight: 500;
+  }
+
+  .nav-icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+
+  .nav-badge {
+    margin-left: auto;
+    background: var(--primary);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 20px;
+    min-width: 20px;
+    text-align: center;
+  }
+
+  /* ─── MAIN ─── */
+  .main {
+    margin-left: 240px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 28px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .topbar-title { font-size: 16px; font-weight: 600; color: var(--gray-900); }
+  .topbar-breadcrumb { font-size: 13px; color: var(--gray-500); margin-left: 4px; }
+
+  .topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+
+  .content { padding: 28px; flex: 1; }
+
+  /* ─── PAGES ─── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .card-title { font-size: 15px; font-weight: 600; color: var(--gray-900); }
+  .card-subtitle { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+
+  /* ─── STATS ─── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .stat-label { font-size: 12px; color: var(--gray-500); font-weight: 500; margin-bottom: 6px; }
+  .stat-value { font-size: 26px; font-weight: 700; color: var(--gray-900); line-height: 1; }
+  .stat-change { font-size: 12px; margin-top: 6px; }
+  .stat-change.up { color: var(--success); }
+  .stat-change.down { color: var(--danger); }
+
+  .stat-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  /* ─── GRID ─── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s;
+    border: 1px solid transparent;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--gray-700);
+    border-color: var(--border);
+  }
+  .btn-outline:hover { background: var(--gray-100); }
+
+  .btn-danger {
+    background: var(--danger-light);
+    color: var(--danger);
+    border-color: #f5c6c6;
+  }
+  .btn-danger:hover { background: #f8d7d7; }
+
+  .btn-success {
+    background: var(--success);
+    color: white;
+  }
+  .btn-success:hover { background: #23763a; }
+
+  .btn-sm { padding: 5px 11px; font-size: 12px; gap: 5px; border-radius: 6px; }
+
+  /* ─── TABLE ─── */
+  .table-wrap { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--gray-50);
+  }
+
+  td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 13px;
+    color: var(--gray-800);
+    vertical-align: middle;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--gray-50); }
+
+  /* ─── BADGES ─── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .badge-success { background: var(--success-light); color: var(--success); }
+  .badge-danger { background: var(--danger-light); color: var(--danger); }
+  .badge-warning { background: var(--warning-light); color: var(--warning); }
+  .badge-info { background: var(--info-light); color: var(--info); }
+  .badge-orange { background: #FFF0E6; color: var(--primary); }
+  .badge-gray { background: var(--gray-100); color: var(--gray-600); }
+
+  /* ─── FORM ─── */
+  .form-group { margin-bottom: 16px; }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-bottom: 6px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  input[type="password"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 9px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: var(--font);
+    font-size: 13px;
+    color: var(--gray-900);
+    background: white;
+    transition: border-color 0.18s, box-shadow 0.18s;
+    outline: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(232,93,4,0.12);
+  }
+
+  textarea { resize: vertical; min-height: 90px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+
+  .modal-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .modal-title { font-size: 16px; font-weight: 600; }
+
+  .modal-body { padding: 20px 24px; }
+
+  .modal-footer {
+    padding: 14px 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--gray-500);
+    padding: 2px;
+    line-height: 1;
+  }
+  .close-btn:hover { color: var(--gray-900); }
+
+  /* ─── PROGRESS ─── */
+  .progress-bar {
+    background: var(--gray-200);
+    border-radius: 20px;
+    height: 8px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: var(--primary);
+    transition: width 0.4s ease;
+  }
+
+  .progress-fill.success { background: var(--success); }
+  .progress-fill.warning { background: var(--accent); }
+
+  /* ─── QUIZ ─── */
+  .quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: all 0.18s;
+    font-size: 13px;
+  }
+
+  .quiz-option:hover { border-color: var(--primary); background: var(--primary-light); }
+  .quiz-option.selected { border-color: var(--primary); background: var(--primary-light); }
+  .quiz-option.correct { border-color: var(--success); background: var(--success-light); }
+  .quiz-option.wrong { border-color: var(--danger); background: var(--danger-light); }
+
+  .quiz-radio {
+    width: 18px; height: 18px;
+    border: 2px solid var(--gray-300);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.18s;
+  }
+
+  .quiz-option.selected .quiz-radio,
+  .quiz-option.correct .quiz-radio { border-color: var(--primary); }
+
+  .quiz-option.correct .quiz-radio::after {
+    content: ''; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--success);
+  }
+
+  /* ─── MATERIAL CARD ─── */
+  .material-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    box-shadow: var(--shadow);
+    transition: all 0.18s;
+    cursor: pointer;
+  }
+
+  .material-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: var(--primary); }
+
+  .material-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .material-meta { flex: 1; }
+  .material-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; color: var(--gray-900); }
+  .material-desc { font-size: 12px; color: var(--gray-500); line-height: 1.5; }
+
+  .material-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  /* ─── AVATAR ─── */
+  .avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  /* ─── ALERTS ─── */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .alert-info { background: var(--info-light); color: var(--info); border: 1px solid #bbdefb; }
+  .alert-success { background: var(--success-light); color: var(--success); border: 1px solid #c8e6c9; }
+  .alert-warning { background: var(--warning-light); color: var(--warning); border: 1px solid #ffe082; }
+
+  /* ─── SEARCH ─── */
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gray-100);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+  }
+
+  .search-box input {
+    border: none;
+    background: none;
+    outline: none;
+    font-size: 13px;
+    width: 220px;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .search-box input:focus { border: none; box-shadow: none; }
+
+  /* ─── TABS ─── */
+  .tab-list {
+    display: flex;
+    gap: 4px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .tab-btn {
+    padding: 8px 16px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-500);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.18s;
+  }
+
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+  .tab-btn:hover { color: var(--gray-900); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ─── MISC ─── */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .section-title { font-size: 17px; font-weight: 700; color: var(--gray-900); }
+  .section-sub { font-size: 13px; color: var(--gray-500); }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    background: var(--gray-100);
+    border-radius: 20px;
+    font-size: 11px;
+    color: var(--gray-600);
+    font-weight: 500;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--gray-400);
+  }
+
+  .empty-icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-title { font-size: 15px; font-weight: 600; color: var(--gray-500); margin-bottom: 6px; }
+  .empty-desc { font-size: 13px; }
+
+  .notification-dot {
+    width: 8px; height: 8px;
+    background: var(--primary);
+    border-radius: 50%;
+    margin-left: auto;
+  }
+
+  /* ─── READING TRACKER ─── */
+  .tracker-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  .tracker-row:last-child { border-bottom: none; }
+
+  /* ─── QUIZ BUILDER ─── */
+  .question-block {
+    background: var(--gray-50);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .question-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .answer-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .answer-input input[type="radio"] { width: auto; accent-color: var(--primary); }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--gray-900);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    z-index: 999;
+    transform: translateY(60px);
+    opacity: 0;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 320px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast-icon { font-size: 16px; }
+
+  @media (max-width: 900px) {
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .sidebar { transform: translateX(-100%); }
+    .main { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-badge">
+      <div class="logo-icon">K3</div>
+      <div>
+        <div class="logo-text">K3 Academy</div>
+        <div class="logo-sub">PORTAL PEMBELAJARAN</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="user-avatar" id="sidebarAvatar">AD</div>
+    <div>
+      <div class="user-name" id="sidebarName">Admin K3</div>
+      <div class="user-role" id="sidebarRole">Administrator</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-title">Menu Utama</div>
+
+    <button class="nav-item active" onclick="showPage('dashboard', this)">
+      <span class="nav-icon">🏠</span> Dashboard
+    </button>
+    <button class="nav-item" onclick="showPage('materi', this)">
+      <span class="nav-icon">📚</span> Kelola Materi
+      <span class="nav-badge" id="materiCount">6</span>
+    </button>
+    <button class="nav-item" onclick="showPage('peserta', this)">
+      <span class="nav-icon">👥</span> Peserta
+      <span class="nav-badge" id="pesertaCount">24</span>
+    </button>
+    <button class="nav-item" onclick="showPage('tracking', this)">
+      <span class="nav-icon">📊</span> Tracking Pembaca
+    </button>
+    <button class="nav-item" onclick="showPage('kuis', this)">
+      <span class="nav-icon">✏️</span> Kuis &amp; Ujian
+    </button>
+
+    <div class="nav-section-title" style="margin-top:8px">Lainnya</div>
+    <button class="nav-item" onclick="showPage('sertifikat', this)">
+      <span class="nav-icon">🏆</span> Sertifikat
+    </button>
+    <button class="nav-item" onclick="showPage('pengaturan', this)">
+      <span class="nav-icon">⚙️</span> Pengaturan
+    </button>
+  </nav>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div style="font-size:18px;cursor:pointer;color:var(--gray-500)" onclick="toggleSidebar()">☰</div>
+    <div>
+      <span class="topbar-title" id="topbarTitle">Dashboard</span>
+      <span class="topbar-breadcrumb" id="topbarSub"></span>
+    </div>
+    <div class="topbar-actions">
+      <div class="search-box">
+        <span style="color:var(--gray-400);font-size:15px">🔍</span>
+        <input type="text" placeholder="Cari materi, peserta...">
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="showQuickActions()">+ Tambah</button>
+      <div style="position:relative;cursor:pointer;font-size:20px" title="Notifikasi">
+        🔔 <span style="position:absolute;top:-2px;right:-2px;width:8px;height:8px;background:var(--primary);border-radius:50%;border:2px solid white;display:block"></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- ═══════════════ DASHBOARD ═══════════════ -->
+    <div class="page active" id="page-dashboard">
+      <div style="margin-bottom:24px">
+        <div class="section-title">Selamat datang, <span id="dashWelcomeName">Admin</span>! 👋</div>
+        <div class="section-sub">Ringkasan aktivitas portal K3 Academy hari ini</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#FFF0E6;color:var(--primary)">📚</div>
+          <div class="stat-label">Total Materi</div>
+          <div class="stat-value" id="statMateri">6</div>
+          <div class="stat-change up">▲ 2 materi baru bulan ini</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#E3F2FD;color:var(--info)">👥</div>
+          <div class="stat-label">Total Peserta</div>
+          <div class="stat-value" id="statPeserta">24</div>
+          <div class="stat-change up">▲ 5 peserta baru</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#E6F4EA;color:var(--success)">✅</div>
+          <div class="stat-label">Materi Selesai</div>
+          <div class="stat-value">142</div>
+          <div class="stat-change up">▲ 18 hari ini</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#FFF3E0;color:var(--warning)">✏️</div>
+          <div class="stat-label">Kuis Selesai</div>
+          <div class="stat-value">87</div>
+          <div class="stat-change up">▲ Rata-rata 78%</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:24px">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Aktivitas Terkini</div>
+              <div class="card-subtitle">Aktivitas peserta 24 jam terakhir</div>
+            </div>
+          </div>
+          <div id="recentActivity">
+            <!-- filled by JS -->
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Progress Peserta</div>
+              <div class="card-subtitle">Top 5 peserta aktif</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="showPage('tracking', document.querySelector('[onclick=\"showPage(\'tracking\'...\"]'))">Lihat Semua</button>
+          </div>
+          <div id="topParticipants"></div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:14px">📈 Completion Rate</div>
+          <div style="font-size:36px;font-weight:700;color:var(--primary)">68%</div>
+          <div style="font-size:12px;color:var(--gray-500);margin:4px 0 12px">Rata-rata penyelesaian materi</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:68%"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:14px">🏆 Nilai Kuis Rata-rata</div>
+          <div style="font-size:36px;font-weight:700;color:var(--success)">78</div>
+          <div style="font-size:12px;color:var(--gray-500);margin:4px 0 12px">Dari 100 poin</div>
+          <div class="progress-bar"><div class="progress-fill success" style="width:78%"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:14px">⏱ Waktu Belajar</div>
+          <div style="font-size:36px;font-weight:700;color:var(--info)">4.2h</div>
+          <div style="font-size:12px;color:var(--gray-500);margin:4px 0 12px">Rata-rata per peserta/minggu</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:55%;background:var(--info)"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ MATERI ═══════════════ -->
+    <div class="page" id="page-materi">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Kelola Materi K3</div>
+          <div class="section-sub">Tambah, edit, dan atur materi pembelajaran K3</div>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('addMateriModal')">
+          + Tambah Materi
+        </button>
+      </div>
+
+      <div class="alert alert-info">
+        <span>ℹ️</span>
+        <span>Materi dapat berupa teks, video, atau dokumen PDF. Pastikan konten sesuai standar K3 yang berlaku.</span>
+      </div>
+
+      <div id="materiGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+    <!-- ═══════════════ PESERTA ═══════════════ -->
+    <div class="page" id="page-peserta">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Kelola Peserta</div>
+          <div class="section-sub">Tambah dan kelola peserta/pembaca portal K3</div>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-outline" onclick="openModal('importPesertaModal')">📥 Import CSV</button>
+          <button class="btn btn-primary" onclick="openModal('addPesertaModal')">+ Tambah Peserta</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+          <div class="search-box" style="flex:1;min-width:200px">
+            <span style="color:var(--gray-400)">🔍</span>
+            <input type="text" placeholder="Cari nama atau email..." id="pesertaSearch" oninput="filterPeserta(this.value)">
+          </div>
+          <select style="width:auto;padding:8px 12px" id="filterDept" onchange="filterPeserta()">
+            <option value="">Semua Departemen</option>
+            <option>Produksi</option>
+            <option>Teknik</option>
+            <option>Gudang</option>
+            <option>Administrasi</option>
+            <option>HSE</option>
+          </select>
+          <select style="width:auto;padding:8px 12px" id="filterStatus" onchange="filterPeserta()">
+            <option value="">Semua Status</option>
+            <option>Aktif</option>
+            <option>Nonaktif</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table id="pesertaTable">
+            <thead>
+              <tr>
+                <th style="width:40px"><input type="checkbox" id="checkAll" onchange="toggleCheckAll(this)"></th>
+                <th>Peserta</th>
+                <th>Departemen</th>
+                <th>Bergabung</th>
+                <th>Progress</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="pesertaTbody"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;color:var(--gray-500);font-size:12px">
+          <span id="pesertaCount2">Menampilkan 24 peserta</span>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-outline btn-sm">← Prev</button>
+            <button class="btn btn-primary btn-sm">1</button>
+            <button class="btn btn-outline btn-sm">2</button>
+            <button class="btn btn-outline btn-sm">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ TRACKING ═══════════════ -->
+    <div class="page" id="page-tracking">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Tracking Pembaca</div>
+          <div class="section-sub">Monitor aktivitas dan progress belajar peserta</div>
+        </div>
+        <button class="btn btn-outline" onclick="exportReport()">📊 Export Laporan</button>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="stat-card">
+          <div class="stat-label">Aktif Hari Ini</div>
+          <div class="stat-value" style="font-size:22px">12</div>
+          <div class="stat-change up">▲ 3 dari kemarin</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Materi Dibaca</div>
+          <div class="stat-value" style="font-size:22px">38</div>
+          <div class="stat-change up">▲ 7 hari ini</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Belum Mulai</div>
+          <div class="stat-value" style="font-size:22px">6</div>
+          <div class="stat-change down">▼ perlu perhatian</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Detail Progress per Peserta</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <select style="width:auto;padding:7px 12px;font-size:12px" id="trackFilter">
+              <option>Semua Materi</option>
+              <option>Modul 1 - Dasar K3</option>
+              <option>Modul 2 - APD</option>
+              <option>Modul 3 - APAR</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Peserta</th>
+                <th>Materi Selesai</th>
+                <th>Kuis Lulus</th>
+                <th>Waktu Belajar</th>
+                <th>Terakhir Aktif</th>
+                <th>Progress</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="trackingTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <div class="card-title" style="margin-bottom:16px">📋 Log Aktivitas Terbaru</div>
+        <div id="activityLog"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ KUIS ═══════════════ -->
+    <div class="page" id="page-kuis">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Kuis &amp; Ujian K3</div>
+          <div class="section-sub">Buat dan kelola kuis untuk evaluasi peserta</div>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('addKuisModal')">+ Buat Kuis Baru</button>
+      </div>
+
+      <div class="tab-list">
+        <button class="tab-btn active" onclick="switchTab('kuis', 'daftarKuis', this)">📋 Daftar Kuis</button>
+        <button class="tab-btn" onclick="switchTab('kuis', 'hasilKuis', this)">📊 Hasil Kuis</button>
+        <button class="tab-btn" onclick="switchTab('kuis', 'previewKuis', this)">👁 Preview Kuis</button>
+      </div>
+
+      <div class="tab-panel active" id="kuis-daftarKuis">
+        <div id="kuisList" style="display:grid;gap:12px"></div>
+      </div>
+
+      <div class="tab-panel" id="kuis-hasilKuis">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:16px">Rekap Hasil Kuis</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Peserta</th>
+                  <th>Kuis</th>
+                  <th>Nilai</th>
+                  <th>Benar/Total</th>
+                  <th>Durasi</th>
+                  <th>Tanggal</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="hasilTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="kuis-previewKuis">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Preview: Kuis Dasar K3 dan Keselamatan Kerja</div>
+              <div class="card-subtitle">Pilih jawaban yang benar pada setiap pertanyaan</div>
+            </div>
+            <span class="badge badge-warning">⏱ 30 Menit</span>
+          </div>
+          <div id="quizPreviewContent"></div>
+          <div style="margin-top:20px;text-align:center">
+            <button class="btn btn-primary" onclick="submitQuizPreview()">Kirim Jawaban</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SERTIFIKAT ═══════════════ -->
+    <div class="page" id="page-sertifikat">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Sertifikat</div>
+          <div class="section-sub">Kelola sertifikat kelulusan peserta K3</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:16px">🏆 Peserta Berhak Sertifikat</div>
+        <div class="alert alert-success">
+          <span>✅</span>
+          <span>Peserta yang menyelesaikan semua materi dan lulus kuis (nilai ≥ 70) berhak mendapatkan sertifikat.</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Peserta</th>
+                <th>Progress</th>
+                <th>Nilai Akhir</th>
+                <th>Selesai</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="sertifikatTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ PENGATURAN ═══════════════ -->
+    <div class="page" id="page-pengaturan">
+      <div class="section-title" style="margin-bottom:20px">⚙️ Pengaturan Portal</div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:16px">🏢 Informasi Portal</div>
+          <div class="form-group">
+            <label>Nama Portal</label>
+            <input type="text" value="K3 Academy" id="settingNama">
+          </div>
+          <div class="form-group">
+            <label>Nama Perusahaan</label>
+            <input type="text" value="PT. Maju Bersama Indonesia" id="settingPerusahaan">
+          </div>
+          <div class="form-group">
+            <label>Email Admin</label>
+            <input type="email" value="admin@k3academy.id" id="settingEmail">
+          </div>
+          <div class="form-group">
+            <label>Deskripsi Portal</label>
+            <textarea id="settingDeskripsi">Portal pembelajaran K3 untuk seluruh karyawan perusahaan.</textarea>
+          </div>
+          <button class="btn btn-primary" onclick="saveSettings()">💾 Simpan</button>
+        </div>
+
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <div class="card-title" style="margin-bottom:16px">🎓 Pengaturan Sertifikat</div>
+            <div class="form-group">
+              <label>Nilai Minimum Lulus</label>
+              <input type="number" value="70" min="0" max="100" id="settingPassScore">
+            </div>
+            <div class="form-group">
+              <label>Validitas Sertifikat</label>
+              <select id="settingValidity">
+                <option>1 Tahun</option>
+                <option>2 Tahun</option>
+                <option>Selamanya</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Tanda Tangan Digital</label>
+              <select id="settingTTD">
+                <option>Manager HSE</option>
+                <option>Direktur</option>
+                <option>HR Manager</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="margin-bottom:16px">🔒 Keamanan</div>
+            <div class="form-group">
+              <label>Ganti Password Admin</label>
+              <input type="password" placeholder="Password lama" style="margin-bottom:6px">
+              <input type="password" placeholder="Password baru">
+            </div>
+            <button class="btn btn-outline" onclick="showToast('Password berhasil diperbarui!','✅')">Update Password</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <div class="card-title" style="margin-bottom:16px">🌐 Cara Membuat Portal Online</div>
+        <div class="alert alert-warning" style="margin-bottom:16px">
+          <span>⚠️</span>
+          <span>Portal ini adalah file HTML mandiri yang sudah siap pakai. Ikuti langkah berikut untuk mempublikasikannya secara online.</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+          <div style="border:1px solid var(--border);border-radius:10px;padding:16px">
+            <div style="font-size:24px;margin-bottom:8px">1️⃣</div>
+            <div style="font-weight:600;margin-bottom:6px;font-size:14px">GitHub Pages (GRATIS)</div>
+            <div style="font-size:12px;color:var(--gray-600);line-height:1.6">
+              1. Buat akun di <strong>github.com</strong><br>
+              2. Buat repositori baru<br>
+              3. Upload file <code style="background:var(--gray-100);padding:1px 5px;border-radius:3px">index.html</code> (ganti nama file ini)<br>
+              4. Settings → Pages → Deploy from branch<br>
+              5. URL: <code style="background:var(--gray-100);padding:1px 5px;border-radius:3px">username.github.io/repo</code>
+            </div>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:10px;padding:16px">
+            <div style="font-size:24px;margin-bottom:8px">2️⃣</div>
+            <div style="font-weight:600;margin-bottom:6px;font-size:14px">Netlify (GRATIS)</div>
+            <div style="font-size:12px;color:var(--gray-600);line-height:1.6">
+              1. Kunjungi <strong>netlify.com</strong><br>
+              2. Daftar akun gratis<br>
+              3. Drag & drop file HTML ke Netlify<br>
+              4. Otomatis online dalam 1 menit<br>
+              5. Bisa ganti domain custom<br>
+              6. SSL gratis otomatis
+            </div>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:10px;padding:16px">
+            <div style="font-size:24px;margin-bottom:8px">3️⃣</div>
+            <div style="font-weight:600;margin-bottom:6px;font-size:14px">Hosting Berbayar</div>
+            <div style="font-size:12px;color:var(--gray-600);line-height:1.6">
+              1. Beli hosting (Niagahoster, Domainesia, dll)<br>
+              2. Upload via cPanel File Manager<br>
+              3. Letakkan di folder <code style="background:var(--gray-100);padding:1px 5px;border-radius:3px">public_html</code><br>
+              4. Daftarkan domain .id atau .com<br>
+              5. Aktifkan SSL gratis (Let's Encrypt)
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:16px;padding:14px;background:var(--gray-50);border-radius:8px;font-size:12px;color:var(--gray-700)">
+          <strong>💡 Tips:</strong> Untuk menyimpan data secara permanen (peserta, materi, hasil kuis) saat sudah online, integrasikan dengan 
+          <strong>Firebase</strong> (gratis) atau <strong>Supabase</strong> (gratis) sebagai database cloud. 
+          Atau gunakan backend sederhana dengan <strong>Google Sheets API</strong> sebagai database.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ═══ MODALS ═══ -->
+
+<!-- Modal Tambah Materi -->
+<div class="modal-overlay" id="addMateriModal">
+  <div class="modal" style="max-width:640px">
+    <div class="modal-header">
+      <div class="modal-title">📚 Tambah Materi Baru</div>
+      <button class="close-btn" onclick="closeModal('addMateriModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Judul Materi *</label>
+        <input type="text" id="newMateriTitle" placeholder="Contoh: Modul 7 - Ergonomi Kerja">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Kategori</label>
+          <select id="newMateriKategori">
+            <option>Dasar K3</option>
+            <option>APD</option>
+            <option>Kebakaran</option>
+            <option>Ergonomi</option>
+            <option>B3</option>
+            <option>Kecelakaan Kerja</option>
+            <option>P3K</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tipe Materi</label>
+          <select id="newMateriTipe">
+            <option>📄 Teks / Artikel</option>
+            <option>🎥 Video</option>
+            <option>📕 PDF / Dokumen</option>
+            <option>🎯 Infografis</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Deskripsi Singkat *</label>
+        <textarea id="newMateriDesc" placeholder="Jelaskan isi materi secara singkat..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Konten Materi (HTML / Teks)</label>
+        <textarea id="newMateriContent" style="min-height:140px" placeholder="Tulis konten materi di sini. Mendukung teks biasa dan HTML sederhana..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Estimasi Waktu Baca</label>
+          <input type="text" id="newMateriWaktu" placeholder="Contoh: 15 menit">
+        </div>
+        <div class="form-group">
+          <label>Level</label>
+          <select id="newMateriLevel">
+            <option>Pemula</option>
+            <option>Menengah</option>
+            <option>Lanjutan</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('addMateriModal')">Batal</button>
+      <button class="btn btn-primary" onclick="saveMateri()">💾 Simpan Materi</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Tambah Peserta -->
+<div class="modal-overlay" id="addPesertaModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">👤 Tambah Peserta Baru</div>
+      <button class="close-btn" onclick="closeModal('addPesertaModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama Lengkap *</label>
+          <input type="text" id="newPesertaNama" placeholder="Nama lengkap peserta">
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="newPesertaEmail" placeholder="email@perusahaan.com">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>No. Karyawan</label>
+          <input type="text" id="newPesertaNIK" placeholder="Contoh: EMP-001">
+        </div>
+        <div class="form-group">
+          <label>Departemen</label>
+          <select id="newPesertaDept">
+            <option>Produksi</option>
+            <option>Teknik</option>
+            <option>Gudang</option>
+            <option>Administrasi</option>
+            <option>HSE</option>
+            <option>HRD</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Jabatan</label>
+          <input type="text" id="newPesertaJabatan" placeholder="Contoh: Operator Produksi">
+        </div>
+        <div class="form-group">
+          <label>Password Awal</label>
+          <input type="text" id="newPesertaPassword" placeholder="Akan dikirim ke email peserta">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('addPesertaModal')">Batal</button>
+      <button class="btn btn-primary" onclick="savePeserta()">💾 Simpan Peserta</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Import CSV -->
+<div class="modal-overlay" id="importPesertaModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">📥 Import Peserta via CSV</div>
+      <button class="close-btn" onclick="closeModal('importPesertaModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="alert alert-info">
+        <span>ℹ️</span>
+        <div>
+          Format CSV: <code style="background:var(--gray-100);padding:2px 6px;border-radius:4px">nama,email,departemen,jabatan</code><br>
+          <span style="font-size:11px;color:var(--gray-500)">Contoh: Budi Santoso,budi@pt.com,Produksi,Operator</span>
+        </div>
+      </div>
+      <div style="border:2px dashed var(--border);border-radius:10px;padding:32px;text-align:center;color:var(--gray-500)">
+        <div style="font-size:32px;margin-bottom:8px">📂</div>
+        <div style="font-weight:600;margin-bottom:4px">Drag & drop file CSV di sini</div>
+        <div style="font-size:12px;margin-bottom:12px">atau</div>
+        <button class="btn btn-outline btn-sm">Pilih File CSV</button>
+      </div>
+      <div style="margin-top:12px">
+        <button class="btn btn-outline btn-sm" onclick="showToast('Template CSV diunduh!','📥')">⬇ Download Template CSV</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('importPesertaModal')">Batal</button>
+      <button class="btn btn-primary" onclick="showToast('3 peserta berhasil diimport!','✅');closeModal('importPesertaModal')">📥 Import</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Buat Kuis -->
+<div class="modal-overlay" id="addKuisModal">
+  <div class="modal" style="max-width:680px">
+    <div class="modal-header">
+      <div class="modal-title">✏️ Buat Kuis Baru</div>
+      <button class="close-btn" onclick="closeModal('addKuisModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Judul Kuis *</label>
+        <input type="text" id="newKuisTitle" placeholder="Contoh: Evaluasi Modul 3 - APAR">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Materi Terkait</label>
+          <select id="newKuisMateri">
+            <option>Modul 1 - Dasar K3</option>
+            <option>Modul 2 - APD</option>
+            <option>Modul 3 - APAR</option>
+            <option>Modul 4 - B3</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Durasi (menit)</label>
+          <input type="number" id="newKuisDurasi" value="30" min="5" max="180">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nilai Minimum Lulus</label>
+          <input type="number" id="newKuisPassScore" value="70" min="0" max="100">
+        </div>
+        <div class="form-group">
+          <label>Maksimum Percobaan</label>
+          <select id="newKuisAttempt">
+            <option>1 kali</option>
+            <option>2 kali</option>
+            <option>3 kali</option>
+            <option>Tidak terbatas</option>
+          </select>
+        </div>
+      </div>
+      <hr class="divider">
+      <div style="font-weight:600;font-size:13px;margin-bottom:10px">Pertanyaan Kuis</div>
+      <div id="questionsList">
+        <div class="question-block">
+          <div class="question-num">Pertanyaan 1</div>
+          <input type="text" placeholder="Tulis pertanyaan..." style="margin-bottom:10px">
+          <div class="answer-input">
+            <input type="radio" name="q1" checked> <input type="text" placeholder="Pilihan A (jawaban benar)" style="border-color:var(--success)">
+          </div>
+          <div class="answer-input">
+            <input type="radio" name="q1"> <input type="text" placeholder="Pilihan B">
+          </div>
+          <div class="answer-input">
+            <input type="radio" name="q1"> <input type="text" placeholder="Pilihan C">
+          </div>
+          <div class="answer-input">
+            <input type="radio" name="q1"> <input type="text" placeholder="Pilihan D">
+          </div>
+          <div style="font-size:11px;color:var(--gray-500);margin-top:6px">💡 Centang radio button = jawaban benar</div>
+        </div>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="addQuestion()" style="margin-top:4px">+ Tambah Pertanyaan</button>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('addKuisModal')">Batal</button>
+      <button class="btn btn-primary" onclick="saveKuis()">💾 Simpan Kuis</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Detail Materi -->
+<div class="modal-overlay" id="detailMateriModal">
+  <div class="modal" style="max-width:680px">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="detailMateriTitle">Detail Materi</div>
+        <div style="font-size:12px;color:var(--gray-500);margin-top:2px" id="detailMateriMeta"></div>
+      </div>
+      <button class="close-btn" onclick="closeModal('detailMateriModal')">✕</button>
+    </div>
+    <div class="modal-body" id="detailMateriBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('detailMateriModal')">Tutup</button>
+      <button class="btn btn-primary" onclick="closeModal('detailMateriModal');showToast('Materi selesai dibaca! Progress diperbarui.','✅')">✅ Tandai Selesai</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✅</span>
+  <span id="toastMsg">Berhasil disimpan!</span>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+
+let materiData = [
+  {
+    id:1, title:"Modul 1 - Dasar K3 dan Regulasi", kategori:"Dasar K3",
+    tipe:"📄", desc:"Pengantar Keselamatan dan Kesehatan Kerja, dasar hukum UU No. 1 Tahun 1970 dan PP 50 Tahun 2012.",
+    waktu:"20 menit", level:"Pemula",
+    content:`<h3 style="margin-bottom:12px;color:var(--primary)">Pengantar Keselamatan dan Kesehatan Kerja (K3)</h3>
+<p style="margin-bottom:10px">Keselamatan dan Kesehatan Kerja (K3) adalah segala kegiatan untuk menjamin dan melindungi keselamatan dan kesehatan tenaga kerja melalui upaya pencegahan kecelakaan kerja dan penyakit akibat kerja.</p>
+<h4 style="margin:14px 0 8px">📜 Dasar Hukum K3</h4>
+<ul style="padding-left:18px;line-height:2">
+<li><strong>UU No. 1 Tahun 1970</strong> - Keselamatan Kerja</li>
+<li><strong>PP No. 50 Tahun 2012</strong> - SMK3</li>
+<li><strong>Permenaker No. 5 Tahun 1996</strong> - SMK3</li>
+</ul>
+<h4 style="margin:14px 0 8px">🎯 Tujuan K3</h4>
+<p>1. Melindungi tenaga kerja dari kecelakaan dan penyakit akibat kerja<br>
+2. Menjamin sumber produksi dapat digunakan secara aman dan efisien<br>
+3. Meningkatkan kesejahteraan dan produktivitas kerja</p>`,
+    pembaca:18, totalPeserta:24
+  },
+  {
+    id:2, title:"Modul 2 - Alat Pelindung Diri (APD)", kategori:"APD",
+    tipe:"📄", desc:"Jenis-jenis APD, standar penggunaan, dan pemilihan APD yang tepat sesuai risiko pekerjaan.",
+    waktu:"15 menit", level:"Pemula",
+    content:`<h3 style="margin-bottom:12px;color:var(--primary)">Alat Pelindung Diri (APD)</h3>
+<p style="margin-bottom:10px">APD adalah kelengkapan yang wajib digunakan saat bekerja sesuai bahaya dan risiko kerja untuk menjaga keselamatan pekerja itu sendiri dan orang di sekelilingnya.</p>
+<h4 style="margin:14px 0 8px">🦺 Jenis-jenis APD</h4>
+<ul style="padding-left:18px;line-height:2">
+<li><strong>Helm Keselamatan</strong> - Pelindung kepala dari benturan</li>
+<li><strong>Kacamata Safety</strong> - Pelindung mata dari percikan</li>
+<li><strong>Masker/Respirator</strong> - Pelindung saluran pernapasan</li>
+<li><strong>Sarung Tangan</strong> - Pelindung tangan dari bahan berbahaya</li>
+<li><strong>Sepatu Safety</strong> - Pelindung kaki dari benda jatuh</li>
+<li><strong>Rompi Keselamatan</strong> - Meningkatkan visibilitas</li>
+</ul>`,
+    pembaca:20, totalPeserta:24
+  },
+  {
+    id:3, title:"Modul 3 - APAR dan Penanganan Kebakaran", kategori:"Kebakaran",
+    tipe:"🎥", desc:"Cara menggunakan Alat Pemadam Api Ringan (APAR), klasifikasi kebakaran, dan prosedur evakuasi.",
+    waktu:"25 menit", level:"Menengah",
+    content:`<h3 style="margin-bottom:12px;color:var(--primary)">Penanganan Kebakaran & APAR</h3>
+<p style="margin-bottom:10px">APAR (Alat Pemadam Api Ringan) adalah alat yang digunakan untuk memadamkan api atau mengendalikan kebakaran kecil dalam keadaan darurat.</p>
+<h4 style="margin:14px 0 8px">🔥 Klasifikasi Kebakaran</h4>
+<ul style="padding-left:18px;line-height:2">
+<li><strong>Kelas A</strong> - Benda padat biasa (kayu, kertas, kain)</li>
+<li><strong>Kelas B</strong> - Cairan mudah terbakar (bensin, solar, minyak)</li>
+<li><strong>Kelas C</strong> - Peralatan listrik yang sedang dialiri listrik</li>
+<li><strong>Kelas D</strong> - Logam (magnesium, titanium, natrium)</li>
+</ul>
+<h4 style="margin:14px 0 8px">🧯 Cara Menggunakan APAR (PASS)</h4>
+<p><strong>P</strong>ull - Cabut pin pengaman<br>
+<strong>A</strong>im - Arahkan ke pangkal api<br>
+<strong>S</strong>queeze - Tekan handle<br>
+<strong>S</strong>weep - Sapukan dari kiri ke kanan</p>`,
+    pembaca:15, totalPeserta:24
+  },
+  {
+    id:4, title:"Modul 4 - Bahan Berbahaya & Beracun (B3)", kategori:"B3",
+    tipe:"📄", desc:"Identifikasi, penanganan, penyimpanan, dan pembuangan bahan kimia B3 sesuai regulasi.",
+    waktu:"30 menit", level:"Menengah",
+    content:`<h3 style="margin-bottom:12px;color:var(--primary)">Bahan Berbahaya dan Beracun (B3)</h3>
+<p style="margin-bottom:10px">B3 adalah bahan yang karena sifat atau konsentrasinya dapat mencemarkan lingkungan, membahayakan kesehatan, dan mengancam keselamatan manusia.</p>
+<h4 style="margin:14px 0 8px">⚠️ Simbol B3 Umum</h4>
+<ul style="padding-left:18px;line-height:2">
+<li>☠️ <strong>Toksik</strong> - Beracun jika tertelan/terhirup</li>
+<li>🔥 <strong>Mudah Terbakar</strong> - Flammable</li>
+<li>💥 <strong>Eksplosif</strong> - Dapat meledak</li>
+<li>☢️ <strong>Radioaktif</strong> - Memancarkan radiasi</li>
+<li>⚡ <strong>Reaktif</strong> - Bereaksi dengan air/udara</li>
+</ul>`,
+    pembaca:10, totalPeserta:24
+  },
+  {
+    id:5, title:"Modul 5 - Pertolongan Pertama (P3K)", kategori:"P3K",
+    tipe:"🎥", desc:"Prosedur pertolongan pertama pada kecelakaan kerja termasuk CPR, penanganan luka, dan pingsan.",
+    waktu:"35 menit", level:"Menengah",
+    content:`<h3 style="margin-bottom:12px;color:var(--primary)">Pertolongan Pertama pada Kecelakaan (P3K)</h3>
+<p style="margin-bottom:10px">P3K adalah tindakan yang dilakukan pertama kali sebelum korban mendapatkan pertolongan medis lebih lanjut. Tujuannya mencegah kondisi semakin buruk.</p>
+<h4 style="margin:14px 0 8px">🚨 Urutan Prioritas</h4>
+<p><strong>1. Pastikan keamanan lokasi</strong> - Jangan menjadi korban kedua<br>
+<strong>2. Cek kesadaran korban</strong> - Panggil dan tepuk pundak<br>
+<strong>3. Hubungi bantuan</strong> - Call 119 atau tim medis<br>
+<strong>4. Berikan pertolongan pertama</strong> sesuai kondisi</p>`,
+    pembaca:8, totalPeserta:24
+  },
+  {
+    id:6, title:"Modul 6 - Ergonomi dan Postur Kerja", kategori:"Ergonomi",
+    tipe:"📄", desc:"Prinsip ergonomi di tempat kerja, pencegahan gangguan muskuloskeletal, dan pengaturan workstation.",
+    waktu:"18 menit", level:"Pemula",
+    content:`<h3 style="margin-bottom:12px;color:var(--primary)">Ergonomi di Tempat Kerja</h3>
+<p style="margin-bottom:10px">Ergonomi adalah ilmu yang mempelajari interaksi antara manusia dengan elemen sistem kerja lainnya untuk mengoptimalkan kesejahteraan manusia dan kinerja sistem.</p>
+<h4 style="margin:14px 0 8px">🪑 Prinsip Postur Kerja yang Baik</h4>
+<ul style="padding-left:18px;line-height:2">
+<li>Posisi kepala tegak, tidak menunduk berlebihan</li>
+<li>Punggung lurus dan bersandar pada kursi</li>
+<li>Siku membentuk sudut 90°</li>
+<li>Monitor sejajar mata, jarak 50-70 cm</li>
+<li>Kaki menapak rata di lantai</li>
+</ul>`,
+    pembaca:12, totalPeserta:24
+  }
+];
+
+let pesertaData = [
+  {id:1, nama:"Ahmad Fauzi", email:"ahmad.f@pt.com", nik:"EMP-001", dept:"Produksi", jabatan:"Operator Senior", status:"Aktif", bergabung:"10 Jan 2024", progress:85, nilaiRata:82},
+  {id:2, nama:"Siti Rahayu", email:"siti.r@pt.com", nik:"EMP-002", dept:"HSE", jabatan:"HSE Officer", status:"Aktif", bergabung:"10 Jan 2024", progress:100, nilaiRata:95},
+  {id:3, nama:"Budi Santoso", email:"budi.s@pt.com", nik:"EMP-003", dept:"Teknik", jabatan:"Teknisi Listrik", status:"Aktif", bergabung:"12 Jan 2024", progress:67, nilaiRata:74},
+  {id:4, nama:"Dewi Kusuma", email:"dewi.k@pt.com", nik:"EMP-004", dept:"Administrasi", jabatan:"Staff Admin", status:"Aktif", bergabung:"15 Jan 2024", progress:50, nilaiRata:70},
+  {id:5, nama:"Rizky Pratama", email:"rizky.p@pt.com", nik:"EMP-005", dept:"Gudang", jabatan:"Operator Forklift", status:"Aktif", bergabung:"20 Jan 2024", progress:33, nilaiRata:65},
+  {id:6, nama:"Nia Andriani", email:"nia.a@pt.com", nik:"EMP-006", dept:"Produksi", jabatan:"Quality Control", status:"Aktif", bergabung:"22 Jan 2024", progress:92, nilaiRata:88},
+  {id:7, nama:"Hendra Wijaya", email:"hendra.w@pt.com", nik:"EMP-007", dept:"Teknik", jabatan:"Mekanik", status:"Aktif", bergabung:"25 Jan 2024", progress:17, nilaiRata:60},
+  {id:8, nama:"Fitri Handayani", email:"fitri.h@pt.com", nik:"EMP-008", dept:"HSE", jabatan:"Safety Inspector", status:"Aktif", bergabung:"25 Jan 2024", progress:100, nilaiRata:91},
+  {id:9, nama:"Doni Setiawan", email:"doni.s@pt.com", nik:"EMP-009", dept:"Gudang", jabatan:"Staff Gudang", status:"Nonaktif", bergabung:"01 Feb 2024", progress:0, nilaiRata:0},
+  {id:10, nama:"Yanti Marlina", email:"yanti.m@pt.com", nik:"EMP-010", dept:"Administrasi", jabatan:"Kasir", status:"Aktif", bergabung:"03 Feb 2024", progress:75, nilaiRata:79},
+];
+
+// Add dummy data
+for(let i=11; i<=24; i++) {
+  const names = ["Rudi","Agus","Maya","Eko","Lina","Tono","Wati","Sari","Joko","Andi","Rini","Dedi","Lia","Surya"];
+  const depts = ["Produksi","Teknik","Gudang","Administrasi","HSE"];
+  pesertaData.push({
+    id:i, nama:names[i-11]+" Widodo", email:`user${i}@pt.com`, nik:`EMP-0${i}`,
+    dept:depts[i%5], jabatan:"Karyawan", status:"Aktif",
+    bergabung:`${i} Feb 2024`, progress:Math.floor(Math.random()*100),
+    nilaiRata:Math.floor(60+Math.random()*40)
+  });
+}
+
+let kuisData = [
+  {
+    id:1, title:"Kuis Dasar K3 dan Keselamatan Kerja", materi:"Modul 1 - Dasar K3",
+    durasi:30, passScore:70, attempt:"2 kali", total:10,
+    pertanyaan:[
+      {q:"Kepanjangan dari K3 adalah...", opts:["Keselamatan dan Kesehatan Kerja","Keamanan Kerja Karyawan","Ketrampilan Kerja Konstruksi","Kontrol Kualitas Kerja"], jawaban:0},
+      {q:"UU yang mengatur Keselamatan Kerja di Indonesia adalah...", opts:["UU No. 13 Tahun 2003","UU No. 1 Tahun 1970","UU No. 36 Tahun 2009","UU No. 8 Tahun 1981"], jawaban:1},
+      {q:"Apakah tujuan utama penerapan K3?", opts:["Meningkatkan produksi","Memenuhi kewajiban administrasi","Melindungi keselamatan tenaga kerja","Mengurangi biaya operasional"], jawaban:2},
+      {q:"Sistem Manajemen K3 (SMK3) diatur dalam...", opts:["PP No. 50 Tahun 2012","PP No. 100 Tahun 2012","Permenaker No. 5 Tahun 1996","Kepmen No. 51 Tahun 1999"], jawaban:0},
+      {q:"Simbol warna kuning pada rambu K3 berarti...", opts:["Larangan","Peringatan/Waspada","Perintah wajib","Kondisi aman"], jawaban:1},
+    ]
+  },
+  {
+    id:2, title:"Kuis APD - Alat Pelindung Diri", materi:"Modul 2 - APD",
+    durasi:20, passScore:70, attempt:"2 kali", total:8,
+    pertanyaan:[
+      {q:"APD yang digunakan untuk melindungi kepala dari benturan benda jatuh adalah...", opts:["Helm Sepeda","Helm Keselamatan/Safety Helmet","Topi Lapangan","Pelindung Telinga"], jawaban:1},
+      {q:"Kacamata safety digunakan untuk melindungi...", opts:["Kepala","Tangan","Mata dari percikan dan debu","Kaki"], jawaban:2},
+      {q:"Sepatu safety WAJIB digunakan di area...", opts:["Kantor administrasi","Kantin","Ruang produksi dan gudang","Ruang meeting"], jawaban:2},
+    ]
+  },
+  {
+    id:3, title:"Kuis APAR & Penanganan Kebakaran", materi:"Modul 3 - APAR",
+    durasi:25, passScore:75, attempt:"1 kali", total:10,
+    pertanyaan:[
+      {q:"Singkatan PASS dalam penggunaan APAR adalah...", opts:["Pull, Aim, Squeeze, Sweep","Push, Aim, Spray, Stop","Pull, Attack, Shoot, Spray","Press, Aim, Squeeze, Spray"], jawaban:0},
+      {q:"Kebakaran Kelas B adalah kebakaran yang disebabkan oleh...", opts:["Benda padat biasa","Cairan mudah terbakar","Peralatan listrik","Logam"], jawaban:1},
+      {q:"Arah penyemprotan APAR yang benar adalah...", opts:["Ke atas api","Ke pangkal api","Menyebar ke seluruh ruangan","Ke arah angin"], jawaban:1},
+    ]
+  }
+];
+
+let hasilKuisData = [
+  {peserta:"Ahmad Fauzi", kuis:"Kuis Dasar K3", nilai:80, benar:4, total:5, durasi:"18 mnt", tgl:"15 Mar 2024", lulus:true},
+  {peserta:"Siti Rahayu", kuis:"Kuis Dasar K3", nilai:100, benar:5, total:5, durasi:"12 mnt", tgl:"15 Mar 2024", lulus:true},
+  {peserta:"Budi Santoso", kuis:"Kuis Dasar K3", nilai:60, benar:3, total:5, durasi:"25 mnt", tgl:"16 Mar 2024", lulus:false},
+  {peserta:"Dewi Kusuma", kuis:"Kuis APD", nilai:75, benar:6, total:8, durasi:"15 mnt", tgl:"17 Mar 2024", lulus:true},
+  {peserta:"Nia Andriani", kuis:"Kuis APD", nilai:88, benar:7, total:8, durasi:"11 mnt", tgl:"17 Mar 2024", lulus:true},
+  {peserta:"Fitri Handayani", kuis:"Kuis APAR", nilai:100, benar:3, total:3, durasi:"9 mnt", tgl:"18 Mar 2024", lulus:true},
+  {peserta:"Rizky Pratama", kuis:"Kuis APAR", nilai:67, benar:2, total:3, durasi:"22 mnt", tgl:"18 Mar 2024", lulus:false},
+];
+
+const colors = ["#E85D04","#1565C0","#2D9248","#7B1FA2","#C62828","#00838F"];
+const avatarColors = ["#FFF0E6","#E3F2FD","#E6F4EA","#EDE7F6","#FDECEA","#E0F7FA"];
+const avatarTextColors = ["#E85D04","#1565C0","#2D9248","#7B1FA2","#C62828","#00838F"];
+
+function getInitials(name) {
+  return name.split(' ').slice(0,2).map(n=>n[0]).join('').toUpperCase();
+}
+
+function getAvatarStyle(idx) {
+  const i = idx % avatarColors.length;
+  return `background:${avatarColors[i]};color:${avatarTextColors[i]}`;
+}
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+
+function showPage(page, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  if(el) el.classList.add('active');
+
+  const titles = {
+    dashboard: 'Dashboard', materi: 'Kelola Materi', peserta: 'Peserta',
+    tracking: 'Tracking Pembaca', kuis: 'Kuis & Ujian',
+    sertifikat: 'Sertifikat', pengaturan: 'Pengaturan'
+  };
+  document.getElementById('topbarTitle').textContent = titles[page] || page;
+
+  if(page === 'tracking') renderTracking();
+  if(page === 'sertifikat') renderSertifikat();
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').style.transform =
+    document.getElementById('sidebar').style.transform === 'translateX(0px)' ? 'translateX(-240px)' : 'translateX(0px)';
+}
+
+function switchTab(group, id, el) {
+  document.querySelectorAll(`#page-${group} .tab-panel`).forEach(p => p.classList.remove('active'));
+  document.querySelectorAll(`#page-${group} .tab-btn`).forEach(b => b.classList.remove('active'));
+  document.getElementById(`${group}-${id}`).classList.add('active');
+  el.classList.add('active');
+}
+
+// ═══════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if(e.target === this) this.classList.remove('open');
+  });
+});
+
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
+
+function showToast(msg, icon='✅') {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  document.getElementById('toastIcon').textContent = icon;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ═══════════════════════════════════════════
+// RENDER MATERI
+// ═══════════════════════════════════════════
+
+function renderMateri() {
+  const grid = document.getElementById('materiGrid');
+  grid.innerHTML = materiData.map((m, i) => {
+    const pct = Math.round((m.pembaca / m.totalPeserta) * 100);
+    const levelColors = {Pemula:'badge-success', Menengah:'badge-warning', Lanjutan:'badge-orange'};
+    return `
+    <div class="material-card" onclick="openDetailMateri(${m.id})">
+      <div class="material-icon" style="background:${avatarColors[i % avatarColors.length]};color:${avatarTextColors[i % avatarTextColors.length]};font-size:22px">${m.tipe}</div>
+      <div class="material-meta" style="flex:1">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+          <div class="material-title">${m.title}</div>
+          <span class="badge ${levelColors[m.level] || 'badge-gray'}" style="flex-shrink:0">${m.level}</span>
+        </div>
+        <div class="material-desc">${m.desc}</div>
+        <div class="material-footer">
+          <span class="chip">⏱ ${m.waktu}</span>
+          <span class="chip">🏷 ${m.kategori}</span>
+          <span style="margin-left:auto;font-size:11px;color:var(--gray-500)">${m.pembaca}/${m.totalPeserta} pembaca</span>
+        </div>
+        <div style="margin-top:8px">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gray-500);margin-bottom:4px">
+            <span>Progress pembaca</span><span>${pct}%</span>
+          </div>
+          <div class="progress-bar" style="height:5px"><div class="progress-fill ${pct>=75?'success':pct>=50?'':'warning'}" style="width:${pct}%"></div></div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:10px">
+          <button class="btn btn-outline btn-sm" onclick="event.stopPropagation();editMateri(${m.id})">✏️ Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="event.stopPropagation();deleteMateri(${m.id})">🗑 Hapus</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('materiCount').textContent = materiData.length;
+  document.getElementById('statMateri').textContent = materiData.length;
+}
+
+function openDetailMateri(id) {
+  const m = materiData.find(x => x.id === id);
+  if(!m) return;
+  document.getElementById('detailMateriTitle').textContent = m.title;
+  document.getElementById('detailMateriMeta').textContent = `${m.kategori} • ${m.waktu} • ${m.level}`;
+  document.getElementById('detailMateriBody').innerHTML = m.content;
+  openModal('detailMateriModal');
+}
+
+function saveMateri() {
+  const title = document.getElementById('newMateriTitle').value.trim();
+  const desc = document.getElementById('newMateriDesc').value.trim();
+  const content = document.getElementById('newMateriContent').value.trim();
+  if(!title) { showToast('Judul materi tidak boleh kosong!','⚠️'); return; }
+  
+  const newM = {
+    id: materiData.length + 1,
+    title, desc: desc || 'Tidak ada deskripsi',
+    content: `<p>${content || desc}</p>`,
+    kategori: document.getElementById('newMateriKategori').value,
+    tipe: document.getElementById('newMateriTipe').value.split(' ')[0],
+    waktu: document.getElementById('newMateriWaktu').value || '10 menit',
+    level: document.getElementById('newMateriLevel').value,
+    pembaca: 0, totalPeserta: pesertaData.length
+  };
+  materiData.push(newM);
+  renderMateri();
+  closeModal('addMateriModal');
+  showToast(`Materi "${title}" berhasil ditambahkan!`, '📚');
+  document.getElementById('newMateriTitle').value = '';
+  document.getElementById('newMateriDesc').value = '';
+  document.getElementById('newMateriContent').value = '';
+  document.getElementById('newMateriWaktu').value = '';
+}
+
+function editMateri(id) {
+  const m = materiData.find(x => x.id === id);
+  document.getElementById('newMateriTitle').value = m.title;
+  document.getElementById('newMateriDesc').value = m.desc;
+  document.getElementById('newMateriWaktu').value = m.waktu;
+  openModal('addMateriModal');
+  showToast('Mode edit materi aktif. Perbarui lalu simpan.', '✏️');
+}
+
+function deleteMateri(id) {
+  const m = materiData.find(x => x.id === id);
+  if(confirm(`Hapus materi "${m.title}"?`)) {
+    materiData = materiData.filter(x => x.id !== id);
+    renderMateri();
+    showToast('Materi berhasil dihapus!', '🗑');
+  }
+}
+
+// ═══════════════════════════════════════════
+// RENDER PESERTA
+// ═══════════════════════════════════════════
+
+function renderPeserta(data) {
+  data = data || pesertaData;
+  document.getElementById('pesertaCount2').textContent = `Menampilkan ${data.length} peserta`;
+  document.getElementById('pesertaCount').textContent = pesertaData.length;
+  document.getElementById('statPeserta').textContent = pesertaData.length;
+
+  document.getElementById('pesertaTbody').innerHTML = data.map((p, i) => `
+    <tr>
+      <td><input type="checkbox" class="peserta-check"></td>
+      <td>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="avatar" style="${getAvatarStyle(i)}">${getInitials(p.nama)}</div>
+          <div>
+            <div style="font-weight:500">${p.nama}</div>
+            <div style="font-size:11px;color:var(--gray-500)">${p.email}</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="chip">${p.dept}</span></td>
+      <td style="font-size:12px;color:var(--gray-500)">${p.bergabung}</td>
+      <td style="min-width:120px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="progress-bar" style="flex:1;height:5px"><div class="progress-fill ${p.progress>=75?'success':''}" style="width:${p.progress}%"></div></div>
+          <span style="font-size:11px;color:var(--gray-500);width:30px">${p.progress}%</span>
+        </div>
+      </td>
+      <td><span class="badge ${p.status==='Aktif'?'badge-success':'badge-gray'}">${p.status}</span></td>
+      <td>
+        <div style="display:flex;gap:5px">
+          <button class="btn btn-outline btn-sm" onclick="showToast('Detail ${p.nama} dibuka','👤')">👁</button>
+          <button class="btn btn-danger btn-sm" onclick="deletePeserta(${p.id})">🗑</button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+function filterPeserta(q) {
+  const search = (document.getElementById('pesertaSearch').value || '').toLowerCase();
+  const dept = document.getElementById('filterDept').value;
+  const status = document.getElementById('filterStatus').value;
+  const filtered = pesertaData.filter(p => {
+    const matchSearch = !search || p.nama.toLowerCase().includes(search) || p.email.toLowerCase().includes(search);
+    const matchDept = !dept || p.dept === dept;
+    const matchStatus = !status || p.status === status;
+    return matchSearch && matchDept && matchStatus;
+  });
+  renderPeserta(filtered);
+}
+
+function toggleCheckAll(cb) {
+  document.querySelectorAll('.peserta-check').forEach(c => c.checked = cb.checked);
+}
+
+function savePeserta() {
+  const nama = document.getElementById('newPesertaNama').value.trim();
+  const email = document.getElementById('newPesertaEmail').value.trim();
+  if(!nama || !email) { showToast('Nama dan email wajib diisi!','⚠️'); return; }
+
+  const newP = {
+    id: pesertaData.length + 1,
+    nama, email,
+    nik: document.getElementById('newPesertaNIK').value || `EMP-${String(pesertaData.length+1).padStart(3,'0')}`,
+    dept: document.getElementById('newPesertaDept').value,
+    jabatan: document.getElementById('newPesertaJabatan').value || 'Karyawan',
+    status: 'Aktif',
+    bergabung: new Date().toLocaleDateString('id-ID', {day:'numeric',month:'short',year:'numeric'}),
+    progress: 0, nilaiRata: 0
+  };
+  pesertaData.push(newP);
+  renderPeserta();
+  renderDashboard();
+  closeModal('addPesertaModal');
+  showToast(`Peserta "${nama}" berhasil ditambahkan!`, '👤');
+  document.getElementById('newPesertaNama').value = '';
+  document.getElementById('newPesertaEmail').value = '';
+  document.getElementById('newPesertaNIK').value = '';
+}
+
+function deletePeserta(id) {
+  const p = pesertaData.find(x => x.id === id);
+  if(confirm(`Hapus peserta "${p.nama}"?`)) {
+    pesertaData = pesertaData.filter(x => x.id !== id);
+    renderPeserta();
+    showToast('Peserta berhasil dihapus!', '🗑');
+  }
+}
+
+// ═══════════════════════════════════════════
+// RENDER TRACKING
+// ═══════════════════════════════════════════
+
+function renderTracking() {
+  document.getElementById('trackingTbody').innerHTML = pesertaData.slice(0,10).map((p, i) => {
+    const selesai = Math.floor(p.progress / 100 * materiData.length);
+    const kuisLulus = Math.floor(selesai * 0.8);
+    const waktu = (p.progress * 0.05).toFixed(1) + 'h';
+    const days = Math.floor(Math.random()*5);
+    const lastActive = days === 0 ? 'Hari ini' : `${days} hari lalu`;
+    return `<tr>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="avatar" style="${getAvatarStyle(i)};width:28px;height:28px;font-size:11px">${getInitials(p.nama)}</div>
+          <div>
+            <div style="font-weight:500;font-size:13px">${p.nama}</div>
+            <div style="font-size:11px;color:var(--gray-500)">${p.dept}</div>
+          </div>
+        </div>
+      </td>
+      <td>${selesai}/${materiData.length}</td>
+      <td>${kuisLulus}</td>
+      <td>${waktu}</td>
+      <td style="font-size:12px;color:var(--gray-500)">${lastActive}</td>
+      <td style="min-width:120px">
+        <div style="display:flex;align-items:center;gap:6px">
+          <div class="progress-bar" style="flex:1;height:5px">
+            <div class="progress-fill ${p.progress>=75?'success':''}" style="width:${p.progress}%"></div>
+          </div>
+          <span style="font-size:11px;font-weight:600;color:${p.progress>=75?'var(--success)':'var(--primary)'}">${p.progress}%</span>
+        </div>
+      </td>
+      <td><span class="badge ${p.progress===100?'badge-success':p.progress>0?'badge-warning':'badge-gray'}">${p.progress===100?'✅ Selesai':p.progress>0?'🔄 Proses':'⏸ Belum'}</span></td>
+    </tr>`;
+  }).join('');
+
+  const activities = [
+    {icon:'📖', nama:'Siti Rahayu', action:'selesai membaca', obj:'Modul 6 - Ergonomi', time:'5 mnt lalu', color:avatarColors[1], tc:avatarTextColors[1]},
+    {icon:'✅', nama:'Ahmad Fauzi', action:'lulus kuis', obj:'Kuis Dasar K3 (80/100)', time:'23 mnt lalu', color:avatarColors[0], tc:avatarTextColors[0]},
+    {icon:'📖', nama:'Nia Andriani', action:'membaca', obj:'Modul 4 - B3', time:'45 mnt lalu', color:avatarColors[5], tc:avatarTextColors[5]},
+    {icon:'👤', nama:'Fitri Handayani', action:'bergabung ke modul', obj:'Modul 5 - P3K', time:'1 jam lalu', color:avatarColors[3], tc:avatarTextColors[3]},
+    {icon:'✏️', nama:'Budi Santoso', action:'mencoba kuis', obj:'Kuis Dasar K3 (60/100)', time:'2 jam lalu', color:avatarColors[2], tc:avatarTextColors[2]},
+  ];
+
+  document.getElementById('activityLog').innerHTML = activities.map(a => `
+    <div class="tracker-row">
+      <div class="avatar" style="background:${a.color};color:${a.tc};width:32px;height:32px;font-size:12px">${getInitials(a.nama)}</div>
+      <div style="flex:1">
+        <span style="font-weight:500">${a.nama}</span>
+        <span style="color:var(--gray-500)"> ${a.action} </span>
+        <span style="color:var(--primary);font-weight:500">${a.obj}</span>
+      </div>
+      <span style="font-size:11px;color:var(--gray-400);flex-shrink:0">${a.time}</span>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════
+// RENDER KUIS
+// ═══════════════════════════════════════════
+
+function renderKuis() {
+  document.getElementById('kuisList').innerHTML = kuisData.map(k => `
+    <div class="card">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:4px">${k.title}</div>
+          <div style="font-size:12px;color:var(--gray-500);margin-bottom:10px">📚 ${k.materi} • ⏱ ${k.durasi} menit • 🎯 Pass: ${k.passScore}% • 🔄 ${k.attempt}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span class="chip">📝 ${k.pertanyaan.length} pertanyaan</span>
+            <span class="chip">👥 ${Math.floor(Math.random()*15+5)} peserta selesai</span>
+            <span class="chip">📊 Rata-rata: ${Math.floor(65+Math.random()*30)}%</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline btn-sm" onclick="previewKuis(${k.id})">👁 Preview</button>
+          <button class="btn btn-outline btn-sm" onclick="showToast('Edit kuis aktif','✏️')">✏️ Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="showToast('Kuis dihapus','🗑')">🗑</button>
+        </div>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('hasilTbody').innerHTML = hasilKuisData.map(h => `
+    <tr>
+      <td>
+        <div style="font-weight:500">${h.peserta}</div>
+      </td>
+      <td style="font-size:12px">${h.kuis}</td>
+      <td>
+        <span style="font-size:16px;font-weight:700;color:${h.nilai>=70?'var(--success)':'var(--danger)'}">${h.nilai}</span>
+        <span style="font-size:11px;color:var(--gray-500)">/100</span>
+      </td>
+      <td style="font-size:12px">${h.benar}/${h.total}</td>
+      <td style="font-size:12px;color:var(--gray-500)">${h.durasi}</td>
+      <td style="font-size:12px;color:var(--gray-500)">${h.tgl}</td>
+      <td><span class="badge ${h.lulus?'badge-success':'badge-danger'}">${h.lulus?'✅ Lulus':'❌ Gagal'}</span></td>
+    </tr>`).join('');
+
+  renderQuizPreview();
+}
+
+function previewKuis(id) {
+  switchTab('kuis', 'previewKuis', document.querySelectorAll('#page-kuis .tab-btn')[2]);
+  const k = kuisData.find(x => x.id === id);
+  if(k) renderQuizPreview(k);
+}
+
+let selectedAnswers = {};
+
+function renderQuizPreview(k) {
+  k = k || kuisData[0];
+  selectedAnswers = {};
+  document.getElementById('quizPreviewContent').innerHTML = k.pertanyaan.map((q, qi) => `
+    <div style="margin-bottom:20px">
+      <div style="font-weight:600;font-size:14px;margin-bottom:10px;color:var(--gray-800)">
+        <span style="color:var(--primary);font-weight:700">${qi+1}. </span>${q.q}
+      </div>
+      ${q.opts.map((opt, oi) => `
+        <div class="quiz-option" id="qo-${qi}-${oi}" onclick="selectQuizAnswer(${qi},${oi},${q.jawaban})">
+          <div class="quiz-radio" id="qr-${qi}-${oi}"></div>
+          <span>${String.fromCharCode(65+oi)}. ${opt}</span>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+function selectQuizAnswer(qi, oi, correct) {
+  // Reset this question's options
+  kuisData[0].opts && null;
+  document.querySelectorAll(`[id^="qo-${qi}-"]`).forEach(el => el.classList.remove('selected'));
+  document.getElementById(`qo-${qi}-${oi}`).classList.add('selected');
+  selectedAnswers[qi] = oi;
+}
+
+function submitQuizPreview() {
+  const k = kuisData[0];
+  let correct = 0;
+  k.pertanyaan.forEach((q, qi) => {
+    const sel = selectedAnswers[qi];
+    document.querySelectorAll(`[id^="qo-${qi}-"]`).forEach((el, oi) => {
+      el.classList.remove('selected','correct','wrong');
+      if(oi === q.jawaban) el.classList.add('correct');
+      else if(sel === oi) el.classList.add('wrong');
+    });
+    if(sel === q.jawaban) correct++;
+  });
+  const pct = Math.round((correct / k.pertanyaan.length) * 100);
+  const lulus = pct >= k.passScore;
+  showToast(`Nilai: ${pct}/100 (${correct}/${k.pertanyaan.length} benar) — ${lulus?'LULUS ✅':'TIDAK LULUS ❌'}`, lulus?'🎉':'📝');
+}
+
+function saveKuis() {
+  const title = document.getElementById('newKuisTitle').value.trim();
+  if(!title) { showToast('Judul kuis tidak boleh kosong!','⚠️'); return; }
+  kuisData.push({
+    id: kuisData.length+1, title,
+    materi: document.getElementById('newKuisMateri').value,
+    durasi: document.getElementById('newKuisDurasi').value,
+    passScore: document.getElementById('newKuisPassScore').value,
+    attempt: document.getElementById('newKuisAttempt').value,
+    total: 5, pertanyaan: []
+  });
+  renderKuis();
+  closeModal('addKuisModal');
+  showToast(`Kuis "${title}" berhasil dibuat!`, '✏️');
+  document.getElementById('newKuisTitle').value = '';
+}
+
+let questionCount = 1;
+function addQuestion() {
+  questionCount++;
+  const div = document.createElement('div');
+  div.className = 'question-block';
+  div.innerHTML = `
+    <div class="question-num">Pertanyaan ${questionCount}</div>
+    <input type="text" placeholder="Tulis pertanyaan..." style="margin-bottom:10px">
+    <div class="answer-input"><input type="radio" name="q${questionCount}" checked> <input type="text" placeholder="Pilihan A (jawaban benar)" style="border-color:var(--success)"></div>
+    <div class="answer-input"><input type="radio" name="q${questionCount}"> <input type="text" placeholder="Pilihan B"></div>
+    <div class="answer-input"><input type="radio" name="q${questionCount}"> <input type="text" placeholder="Pilihan C"></div>
+    <div class="answer-input"><input type="radio" name="q${questionCount}"> <input type="text" placeholder="Pilihan D"></div>
+    <div style="font-size:11px;color:var(--gray-500);margin-top:6px">💡 Centang radio button = jawaban benar</div>`;
+  document.getElementById('questionsList').appendChild(div);
+}
+
+// ═══════════════════════════════════════════
+// RENDER SERTIFIKAT
+// ═══════════════════════════════════════════
+
+function renderSertifikat() {
+  const eligible = pesertaData.filter(p => p.progress === 100 && p.nilaiRata >= 70);
+  const inProgress = pesertaData.filter(p => p.progress > 0 && p.progress < 100);
+
+  document.getElementById('sertifikatTbody').innerHTML = pesertaData.slice(0,8).map((p, i) => {
+    const eligible = p.progress === 100 && p.nilaiRata >= 70;
+    return `<tr>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="avatar" style="${getAvatarStyle(i)};width:28px;height:28px;font-size:11px">${getInitials(p.nama)}</div>
+          <span style="font-weight:500">${p.nama}</span>
+        </div>
+      </td>
+      <td>
+        <div class="progress-bar" style="width:80px;height:5px;display:inline-block;vertical-align:middle">
+          <div class="progress-fill ${p.progress===100?'success':''}" style="width:${p.progress}%"></div>
+        </div>
+        <span style="font-size:11px;color:var(--gray-500);margin-left:6px">${p.progress}%</span>
+      </td>
+      <td><span style="font-weight:600;color:${p.nilaiRata>=70?'var(--success)':'var(--danger)'}">${p.nilaiRata || '-'}</span></td>
+      <td style="font-size:12px;color:var(--gray-500)">${eligible ? '20 Mar 2024' : '-'}</td>
+      <td><span class="badge ${eligible?'badge-success':p.progress>0?'badge-warning':'badge-gray'}">${eligible?'✅ Layak':'⏳ Proses'}</span></td>
+      <td>
+        ${eligible ? `<button class="btn btn-success btn-sm" onclick="showToast('Sertifikat ${p.nama} diterbitkan!','🏆')">🏆 Terbitkan</button>` : `<button class="btn btn-outline btn-sm" disabled style="opacity:0.5">Belum Layak</button>`}
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════
+// RENDER DASHBOARD
+// ═══════════════════════════════════════════
+
+function renderDashboard() {
+  document.getElementById('statPeserta').textContent = pesertaData.length;
+  document.getElementById('statMateri').textContent = materiData.length;
+  document.getElementById('pesertaCount').textContent = pesertaData.length;
+  document.getElementById('materiCount').textContent = materiData.length;
+
+  const activities = [
+    {nama:'Siti Rahayu', action:'Selesai membaca Modul 6', time:'5 mnt', i:1},
+    {nama:'Ahmad Fauzi', action:'Lulus Kuis Dasar K3 (80/100)', time:'23 mnt', i:0},
+    {nama:'Nia Andriani', action:'Membaca Modul 4 - B3', time:'45 mnt', i:5},
+    {nama:'Fitri Handayani', action:'Bergabung ke Modul 5', time:'1 jam', i:3},
+    {nama:'Budi Santoso', action:'Percobaan kuis ke-2', time:'2 jam', i:2},
+  ];
+
+  document.getElementById('recentActivity').innerHTML = activities.map(a => `
+    <div class="tracker-row">
+      <div class="avatar" style="${getAvatarStyle(a.i)};width:30px;height:30px;font-size:11px">${getInitials(a.nama)}</div>
+      <div style="flex:1">
+        <div style="font-weight:500;font-size:13px">${a.nama}</div>
+        <div style="font-size:12px;color:var(--gray-500)">${a.action}</div>
+      </div>
+      <span style="font-size:11px;color:var(--gray-400)">${a.time}</span>
+    </div>`).join('');
+
+  const top5 = [...pesertaData].sort((a,b) => b.progress-a.progress).slice(0,5);
+  document.getElementById('topParticipants').innerHTML = top5.map((p, i) => `
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <span style="font-size:12px;font-weight:700;color:var(--gray-400);width:16px">${i+1}</span>
+      <div class="avatar" style="${getAvatarStyle(i)};width:28px;height:28px;font-size:11px">${getInitials(p.nama)}</div>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:500">${p.nama}</div>
+        <div class="progress-bar" style="height:4px;margin-top:4px"><div class="progress-fill ${p.progress===100?'success':''}" style="width:${p.progress}%"></div></div>
+      </div>
+      <span style="font-size:12px;font-weight:600;color:${p.progress===100?'var(--success)':'var(--primary)'}">${p.progress}%</span>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════════════
+
+function saveSettings() {
+  const nama = document.getElementById('settingNama').value;
+  document.querySelector('.logo-text').textContent = nama;
+  showToast('Pengaturan berhasil disimpan!', '✅');
+}
+
+function exportReport() {
+  showToast('Laporan sedang diekspor ke Excel...', '📊');
+}
+
+function showQuickActions() {
+  const page = document.querySelector('.page.active').id.replace('page-', '');
+  if(page === 'materi') openModal('addMateriModal');
+  else if(page === 'peserta') openModal('addPesertaModal');
+  else if(page === 'kuis') openModal('addKuisModal');
+  else openModal('addMateriModal');
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+
+renderDashboard();
+renderMateri();
+renderPeserta();
+renderKuis();
+</script>
+</body>
+</html>
